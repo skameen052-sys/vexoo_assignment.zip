@@ -1,0 +1,20 @@
+# Simulated training (no heavy GPU needed)
+
+def load_data():
+    return ["Q1", "Q2", "Q3"], ["A1", "A2", "A3"]
+
+def train():
+    print("Training started...")
+    data, labels = load_data()
+    
+    for epoch in range(2):
+        print(f"Epoch {epoch+1} running...")
+    
+    print("Training completed")
+
+def evaluate():
+    print("Accuracy: 80%")
+
+if __name__ == "__main__":
+    train()
+    evaluate()

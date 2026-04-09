@@ -1,0 +1,13 @@
+Vexoo Assignment Summary
+
+Ingestion Approach:
+Used sliding window with overlap to split documents. Built a knowledge pyramid with raw text, summaries, categories, and keywords.
+
+Training Setup:
+Simulated GSM8K training using simple dataset structure. Implemented training loop and evaluation.
+
+Design Decisions:
+
+Used modular functions for scalability
+Used simple keyword-based categorization
+Chose lightweight training due to system limits

@@ -1,0 +1,48 @@
+import re
+
+# Sliding window
+def sliding_window(text, window_size=2000, overlap=200):
+    chunks = []
+    for i in range(0, len(text), window_size - overlap):
+        chunks.append(text[i:i+window_size])
+    return chunks
+
+# Summary (placeholder)
+def summarize(text):
+    return text[:150]
+
+# Category
+def categorize(text):
+    if "AI" in text:
+        return "AI"
+    elif "data" in text:
+        return "Data"
+    return "General"
+
+# Keywords
+def extract_keywords(text):
+    words = re.findall(r'\w+', text.lower())
+    return list(set(words[:10]))
+
+# Build pyramid
+def build_pyramid(text):
+    chunks = sliding_window(text)
+    pyramid = []
+
+    for chunk in chunks:
+        data = {
+            "raw": chunk,
+            "summary": summarize(chunk),
+            "category": categorize(chunk),
+            "keywords": extract_keywords(chunk)
+        }
+        pyramid.append(data)
+
+    return pyramid
+
+# Query search
+def search(query, pyramid):
+    for item in pyramid:
+        if query.lower() in item["raw"].lower():
+            return item["summary"]
+    return "No result found"
